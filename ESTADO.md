@@ -17,10 +17,11 @@ None.
 
 ## Last delivery
 
-- Task: ai-buddy issue 11, one "Earlier experience" block in the PDF for old work entries.
-- Commit: 994b0e9.
-- Evidence: `make check VERSION=preview` passed with 170 tests. The deny-list and private
-  value checks were skipped (no `private/` in the agent worktree).
+- Task: ai-buddy issue 12, short stack list by category in the LinkedIn About.
+- Commit: d123b17.
+- Evidence: `make check VERSION=preview` passed. `make linkedin` reported 0 fields over the limit,
+  and the three PDF texts are unchanged. The deny-list and private value checks were skipped
+  (no `private/` in the agent worktree).
 
 ## Next step
 
