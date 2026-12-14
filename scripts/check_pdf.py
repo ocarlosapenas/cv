@@ -103,6 +103,24 @@ def dates_detached(model, text):
     return [f"{label} ({dates})" for label, dates in pairs if not any(label in ln and dates in ln for ln in lines)]
 
 
+def headers_split_from_highlights(model, text):
+    """Work entries whose header (title and dates) is not on the page where the first highlight starts."""
+    pages = [[" ".join(line.split()) for line in page.splitlines()] for page in text.split("\f")]
+    split = []
+    for w in model["work"]:
+        if w.get("earlier") or w.get("compact") or not w.get("highlights"):
+            continue
+        # The first words only: the rest of a long highlight can run onto the next page.
+        start = " ".join(w["highlights"][0]["text"].split()[:4])
+        for page in pages:
+            header = next((i for i, ln in enumerate(page) if w["position"] in ln and w["dates"] in ln), None)
+            if header is not None:
+                if start not in normalize("\n".join(page[header:])):
+                    split.append(f"{w['position']} ({w['dates']})")
+                break
+    return split
+
+
 def version_on_every_page(version, text):
     """1-based numbers of the pages (split on form feed) whose text lacks `version`."""
     pages = text.split("\f")
@@ -162,6 +180,8 @@ def check(model, pdf_path):
         failures.append(f"version {meta['version']} missing on page(s) {','.join(map(str, missing))}")
     for item in dates_detached(model, text):
         failures.append(f"dates not on the same line as their entry: {item}")
+    for item in headers_split_from_highlights(model, text):
+        failures.append(f"entry header and first highlight on different pages: {item}")
     return pages, len(fonts), failures
 
 

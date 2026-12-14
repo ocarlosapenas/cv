@@ -59,8 +59,9 @@
 }
 
 // Two rows, each with a left and a right part (title/dates, place/location).
-#let entry-head(left-top, right-top, left-bottom: none, right-bottom: none) = {
-  block(below: 0.45em, breakable: false)[
+// sticky keeps the head on the same page as the block that follows it.
+#let entry-head(left-top, right-top, left-bottom: none, right-bottom: none, sticky: false) = {
+  block(below: 0.45em, breakable: false, sticky: sticky)[
     #left-top #h(1fr) #right-top
     #if left-bottom != none or right-bottom != none [
       \ #left-bottom #h(1fr) #right-bottom
@@ -98,8 +99,9 @@
         w.dates,
         left-bottom: w.name,
         right-bottom: if opt(w, "location") != none { emph(w.location) },
+        sticky: true,
       )
-      if opt(w, "summary") != none { block(below: 0.5em, emph(w.summary)) }
+      if opt(w, "summary") != none { block(below: 0.5em, sticky: true, emph(w.summary)) }
       bullets(w.highlights)
       v(0.4em)
     }
