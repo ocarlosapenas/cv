@@ -17,14 +17,15 @@ None.
 
 ## Last delivery
 
-- Task: ai-buddy issue 8, email hint for merge commits in `scripts/scan_history.py`.
-- Commit: 1810add.
-- Evidence: `make check VERSION=preview` passed with 166 tests. The deny-list and private
+- Task: ai-buddy issue 10, LinkedIn shows AdMetricsPro as one position from Jul 2023 (D17).
+- Commit: d1af91e.
+- Evidence: `make check VERSION=preview` passed with 166 tests, and the text of the three
+  variants is the same as on `main`. `make linkedin` passed. The deny-list and private
   value checks were skipped (no `private/` in the agent worktree).
 
 ## Next step
 
-The owner reviews and merges the pull request.
+The owner reviews and merges the pull request, then edits the LinkedIn profile by hand.
 
 ## Open points
 
