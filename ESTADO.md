@@ -1,6 +1,6 @@
 # State
 
-Updated on 2026-12-13.
+Updated on 2026-12-14.
 
 ## Goal
 
@@ -17,13 +17,15 @@ None.
 
 ## Last delivery
 
-- Task: agent files added (`AGENTS.md`, `ESTADO.md`, `.claude/settings.json`).
-- Evidence: see the pull request checks.
+- Task: ai-buddy issue 2, tests for the `resolve.py` command line (`tests/test_resolve.py`).
+- Commit: e11c70c.
+- Evidence: `make check VERSION=preview` passed with 165 tests. The deny-list and private
+  value checks were skipped (no `private/` in the agent worktree).
 
 ## Next step
 
-Wait for the first task from the owner.
+The owner reviews and merges the pull request.
 
 ## Open points
 
-None.
+In a git worktree, the pre-commit secret scan reads nothing and still passes.
