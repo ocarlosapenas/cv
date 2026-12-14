@@ -76,6 +76,19 @@ def test_scan_flags_non_noreply_email(repo):
     assert all("alex.personal" not in f for f in findings)
 
 
+def test_scan_hints_private_email_on_merge_commit(repo):
+    commit(repo, {"cv.yaml": "name: Alex\n"})
+    git(repo, "checkout", "-q", "-b", "topic")
+    commit(repo, {"a.md": "a\n"})
+    git(repo, "checkout", "-q", "main")
+    git(repo, "merge", "-q", "--no-ff", "-m", "Merge topic into main", "topic", email="alex.personal@example.com")
+    findings = scan_repo(str(repo), entries(), {})["findings"]
+    assert findings
+    assert all("opened the pull request" in f for f in findings)
+    assert all("alex.personal" not in f for f in findings)
+    assert main(["--repo", str(repo)]) == 1
+
+
 def test_scan_finds_term_in_commit_message(repo):
     commit(repo, {"cv.yaml": "name: Alex\n"}, message="feat: ship Project Nebula")
     findings = scan_repo(str(repo), entries(), {})["findings"]
