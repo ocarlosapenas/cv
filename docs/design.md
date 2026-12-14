@@ -41,6 +41,7 @@ The render model (`resolved.json`) is the only input of every output. Variant lo
 | D14 | Repository starts private; full-history scan before going public | Phase 1 → 3 |
 | D15 | LinkedIn headline keeps the "Senior" level and states scope with facts from the CV | 2026-10-30 (`basics.label.linkedin`; see positioning research) |
 | D16 | LLM frameworks (LangChain, LangGraph, Langfuse) stay out of Skills until a project shows them | 2026-10-30 (`skills.yaml` vocabulary only) |
+| D17 | LinkedIn shows AdMetricsPro as one position from Jul 2023; the entry summary states the contractor period | 2026-12-14 (cv.yaml) |
 
 ## Positioning research (2026-10-30)
 
