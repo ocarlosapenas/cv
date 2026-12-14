@@ -29,6 +29,9 @@ NOREPLY = re.compile(r"(@users\.noreply\.github\.com|^noreply@github\.com)$")
 # plans that quote them. The deny-list and private-value checks still cover these paths.
 PHONE_EXEMPT_PREFIXES = ("tests/", "schemas/", "docs/plans/")
 PHONE_EXEMPT_SUFFIXES = (".example.yaml",)
+# The test merge commit of a pull request takes its email from the account that opened it.
+MERGE_EMAIL_HINT = (". Hint: the account that opened the pull request must keep its email address private "
+                    "in the GitHub email settings.")
 
 
 def _git(repo, *args):
@@ -76,16 +79,17 @@ def scan_repo(repo, entries, private):
         label = f"blob {sha[:7]} {path}"
         findings += _check_text(entries, private, label, data.decode("utf-8", "replace"), _phone_checked(path))
 
-    log = _git(repo, "log", "--all", "--format=%H%x00%ae%x00%ce%x00%B%x1e").decode("utf-8", "replace")
+    log = _git(repo, "log", "--all", "--format=%H%x00%P%x00%ae%x00%ce%x00%B%x1e").decode("utf-8", "replace")
     commits = [record.strip("\n") for record in log.split("\x1e") if record.strip()]
     identities = set()
     for record in commits:
-        sha, author, committer, message = record.split("\x00", 3)
+        sha, parents, author, committer, message = record.split("\x00", 4)
+        hint = MERGE_EMAIL_HINT if len(parents.split()) > 1 and message.startswith("Merge ") else ""
         findings += _check_text(entries, private, f"commit {sha[:7]} message", message)
         for role, email in (("author", author), ("committer", committer)):
             identities.add(email)
             if not NOREPLY.search(email):
-                findings.append(f"commit {sha[:7]} {role} email is not a GitHub noreply address")
+                findings.append(f"commit {sha[:7]} {role} email is not a GitHub noreply address{hint}")
 
     tags = _git(repo, "for-each-ref", "--format=%(objectname)%00%(objecttype)%00%(contents)%1e", "refs/tags")
     tag_count = 0
