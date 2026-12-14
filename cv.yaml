@@ -86,11 +86,7 @@ work:
       default: Remote, U.S. company
       linkedin: United States
     employmentType: Full-time
-    # LinkedIn shows the role as two positions: this one (full-time, from Jun 2024)
-    # and the contract period below, tagged linkedin only.
-    startDate:
-      default: "2023-07"
-      linkedin: "2024-06"
+    startDate: "2023-07"
     summary: >-
       Backend services, AWS infrastructure and releases for a U.S. programmatic advertising
       platform. Contractor through Proxify from Jul 2023; hired directly as a full-time
@@ -157,15 +153,6 @@ work:
         tags: [ai, linkedin]
       - text: Analyzed agent failures (fabricated output, out-of-scope actions, silent scheduled-task failures) and turned each one into a guardrail.
         tags: [ai]
-
-  - name: AdMetricsPro
-    position: Senior Backend Engineer
-    location: United States
-    employmentType: Contract
-    startDate: "2023-07"
-    endDate: "2024-05"
-    compact: true
-    tags: [linkedin]
 
   - name: Revenda Mais
     position: Senior Software Engineer
