@@ -4,6 +4,7 @@ from check_pdf import (
     dates_detached,
     extra_tokens,
     forbidden_chars,
+    headers_split_from_highlights,
     missing_bullets,
     parse_pdffonts,
     parse_pdfinfo,
@@ -149,3 +150,18 @@ def test_highlights_of_earlier_entries_are_not_required(doc):
     model = resolve(doc, "backend")
     text = good_text(model).replace("Migrated a 250 GB database", "")
     assert missing_bullets(model, text) == []
+
+
+def test_header_and_first_highlight_on_different_pages_detected(doc):
+    model = resolve(doc, "backend")
+    text = good_text(model)
+    first = "• " + model["work"][0]["highlights"][0]["text"]
+    label = f"{model['work'][0]['position']} ({model['work'][0]['dates']})"
+    assert headers_split_from_highlights(model, text) == []
+    assert headers_split_from_highlights(model, text.replace(first, "footer\f" + first)) == [label]
+
+
+def test_page_break_after_the_first_highlight_starts_is_allowed(doc):
+    model = resolve(doc, "backend")
+    text = good_text(model).replace("with under 2 hours", "with under\nfooter\f2 hours")
+    assert headers_split_from_highlights(model, text) == []
