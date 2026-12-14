@@ -17,10 +17,9 @@ None.
 
 ## Last delivery
 
-- Task: ai-buddy issue 10, LinkedIn shows AdMetricsPro as one position from Jul 2023 (D17).
-- Commit: d1af91e.
-- Evidence: `make check VERSION=preview` passed with 166 tests, and the text of the three
-  variants is the same as on `main`. `make linkedin` passed. The deny-list and private
+- Task: ai-buddy issue 11, one "Earlier experience" block in the PDF for old work entries.
+- Commit: 994b0e9.
+- Evidence: `make check VERSION=preview` passed with 170 tests. The deny-list and private
   value checks were skipped (no `private/` in the agent worktree).
 
 ## Next step
