@@ -70,13 +70,13 @@ basics:
     linkedin: |-
       Backend and DevOps engineer with 15 years in production systems, working remotely from Brazil with U.S. teams.
 
+      Backend: PHP, Laravel, REST APIs, MySQL/MariaDB, Redis. Cloud and DevOps: AWS, Linux, Docker, GitHub Actions, OpenTofu, Ansible. AI: Claude Code, MCP, multi-agent workflows. Markets: adtech, education, marketing, automotive retail, e-commerce, financial services and government.
+
       Today I run the backend services, AWS infrastructure and weekly multi-repository release train for a U.S. adtech platform that serves 20M+ pageviews per day. Recent work: a VPS-to-AWS migration that moved a 250 GB database with under 2 hours of downtime, an AWS spend cut of about 25%, an org-wide CI quality gate, and post-deploy verification with automatic rollback.
 
       What I do best is root cause analysis that ends in prevention: I debug to the actual cause, prove it is neutralized, and add the check or alert that keeps it from coming back.
 
       I also direct coding agents on real brownfield code: Claude Code skills, MCP tooling and multi-agent workflows with adversarial review, where agent output stays a hypothesis until tests, logs and runtime data confirm it.
-
-      Stack: PHP, Laravel, MySQL/MariaDB, Redis, AWS (EC2, RDS, ElastiCache, Lambda, S3, SQS, SNS), Linux, Docker, GitHub Actions, OpenTofu, Ansible, Vue.js.
 
 work:
   - name: AdMetricsPro
