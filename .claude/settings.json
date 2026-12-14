@@ -6,8 +6,8 @@
       "Bash(git push origin HEAD\\:main:*)",
       "Bash(git push --force:*)",
       "Bash(git push -f:*)",
-      "Bash(gh issue edit * --add-label pronto*)",
-      "Bash(gh issue edit * --add-label \"pronto\"*)",
+      "Bash(gh issue edit * --add-label ai-ready*)",
+      "Bash(gh issue edit * --add-label \"ai-ready\"*)",
       "Edit(.github/workflows/**)",
       "Write(.github/workflows/**)"
     ]
