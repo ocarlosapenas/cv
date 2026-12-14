@@ -55,6 +55,7 @@ def missing_bullets(model, text):
     return [
         h["text"]
         for entry in model["work"] + model["projects"] + model["volunteer"]
+        if not entry.get("earlier")  # the PDF shows these entries as one line each
         for h in entry.get("highlights", [])
         if normalize(h["text"]) not in haystack
     ]

@@ -42,6 +42,7 @@ The render model (`resolved.json`) is the only input of every output. Variant lo
 | D15 | LinkedIn headline keeps the "Senior" level and states scope with facts from the CV | 2026-10-30 (`basics.label.linkedin`; see positioning research) |
 | D16 | LLM frameworks (LangChain, LangGraph, Langfuse) stay out of Skills until a project shows them | 2026-10-30 (`skills.yaml` vocabulary only) |
 | D17 | LinkedIn shows AdMetricsPro as one position from Jul 2023; the entry summary states the contractor period | 2026-12-14 (cv.yaml) |
+| D18 | Old work entries carry `earlier: true` and render as one "Earlier experience" block in the PDF; LinkedIn and JSON Resume keep them apart | 2026-12-14 |
 
 ## Positioning research (2026-10-30)
 
