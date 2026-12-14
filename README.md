@@ -73,6 +73,12 @@ always point to the newest published release:
 - `https://github.com/ocarlosapenas/cv/releases/latest/download/Carlos-Apenas-Resume-AI.pdf`
 - `https://github.com/ocarlosapenas/cv/releases/latest/download/Carlos-Apenas-Resume-FDE.pdf`
 
+## Coding agents
+
+- [AGENTS.md](AGENTS.md) holds the rules for coding agents, including the validation command.
+- [ESTADO.md](ESTADO.md) holds the current state of the project.
+- Agents open pull requests; only the owner merges.
+
 ## Privacy
 
 See [CONFIDENTIALITY.md](CONFIDENTIALITY.md). In short: no phone or address in this
