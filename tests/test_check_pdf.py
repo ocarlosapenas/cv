@@ -142,3 +142,10 @@ def test_version_on_every_page():
     assert version_on_every_page("2026.10.21-01", "a 2026.10.21-01\fb 2026.10.21-01\f") == []
     assert version_on_every_page("v1", "a v1\fb\f") == [2]
     assert version_on_every_page("v1", "a\fb\fc v1") == [1, 2]
+
+
+def test_highlights_of_earlier_entries_are_not_required(doc):
+    doc["work"][0]["earlier"] = True
+    model = resolve(doc, "backend")
+    text = good_text(model).replace("Migrated a 250 GB database", "")
+    assert missing_bullets(model, text) == []

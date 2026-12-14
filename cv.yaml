@@ -8,6 +8,7 @@
 # - Field names follow JSON Resume (https://jsonresume.org/schema).
 # - A value can differ per variant: {default: ..., ai: ..., fde: ...}.
 # - `tags: [ai, fde]` limits an entry or bullet to those variants; no tags = all.
+# - The `earlier` flag groups an old work entry in the PDF "Earlier experience" block.
 # - No phone or street address here, ever: see CONFIDENTIALITY.md.
 
 meta:
@@ -210,6 +211,7 @@ work:
     location: Remote
     startDate: "2019-07"
     endDate: "2020-09"
+    earlier: true
     summary: Decision-support tools for the branches of a credit union network.
     stack: [PHP, Laravel, CodeIgniter, MySQL, SQL, JavaScript, jQuery, HTML, CSS, Google Cloud, Selenium, REST APIs, Git]
     highlights:
@@ -221,6 +223,7 @@ work:
     location: Ponta Grossa, Brazil
     startDate: "2018-01"
     endDate: "2019-07"
+    earlier: true
     stack: [PHP, Laravel, Git]
     compact: true
     tags: [backend, linkedin]
@@ -230,6 +233,7 @@ work:
     location: Ponta Grossa, Brazil
     startDate: "2013-11"
     endDate: "2018-01"
+    earlier: true
     stack: [PHP, Joomla]
     compact: true
     tags: [backend, linkedin]
@@ -239,6 +243,7 @@ work:
     location: Curitiba, Brazil
     startDate: "2013-01"
     endDate: "2013-10"
+    earlier: true
     stack: [PHP]
     compact: true
     tags: [linkedin]
@@ -248,6 +253,7 @@ work:
     location: Ponta Grossa, Brazil
     startDate: "2011-03"
     endDate: "2013-01"
+    earlier: true
     stack: [PHP]
     compact: true
 

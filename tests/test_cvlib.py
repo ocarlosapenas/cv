@@ -191,3 +191,31 @@ def test_pending_verify_empty_when_all_confirmed(doc):
 
     doc["work"][0]["highlights"][1].pop("status")
     assert pending_verify(doc) == []
+
+
+def _earlier_entry(name, start, end, **extra):
+    return {"name": name, "position": "Developer", "startDate": start, "endDate": end, "earlier": True, **extra}
+
+
+def test_schema_accepts_boolean_earlier_only(doc, schema_path):
+    doc["work"][1]["earlier"] = True
+    validate_cv(doc, schema_path)
+    doc["work"][1]["earlier"] = "yes"
+    with pytest.raises(CVError) as err:
+        validate_cv(doc, schema_path)
+    assert "work[1].earlier" in str(err.value)
+
+
+def test_earlier_flag_and_span_follow_the_variant(doc):
+    doc["work"] += [
+        _earlier_entry("First Shop", "2009-02", "2010-06"),
+        _earlier_entry("Second Shop", "2010-07", "2012-11", tags=["backend"]),
+    ]
+    backend = resolve(doc, "backend")
+    assert [w["earlier"] for w in backend["work"]] == [False, False, True, True]
+    assert backend["earlier"] == {"title": "Earlier experience", "dates": "Feb 2009 – Nov 2012"}
+    assert resolve(doc, "ai")["earlier"]["dates"] == "Feb 2009 – Jun 2010"
+
+
+def test_no_earlier_block_without_earlier_entries(doc):
+    assert resolve(doc, "backend")["earlier"] is None

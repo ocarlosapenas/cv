@@ -27,6 +27,8 @@ SECTION_TITLES = {
     "languages": "Languages",
 }
 
+EARLIER_TITLE = "Earlier experience"
+
 PRIVATE_KEYS = {"phone", "email"}
 
 MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
@@ -154,6 +156,16 @@ def date_range(start, end, open_ended=True):
     return f"{format_date(start)} – Present" if open_ended else format_date(start)
 
 
+def _earlier_block(work):
+    """Title and date span of the old entries that the PDF groups in one block."""
+    old = [w for w in work if w["earlier"]]
+    if not old:
+        return None
+    ends = [w.get("endDate") for w in old]
+    end = None if None in ends else max(ends)
+    return {"title": EARLIER_TITLE, "dates": date_range(min(w["startDate"] for w in old), end)}
+
+
 def _bullets(items, variant):
     out = []
     for item in items or []:
@@ -223,6 +235,7 @@ def resolve(doc, variant, version="dev", private=None):
             "summary": _pick(w["summary"], variant) if w.get("summary") else None,
             "highlights": _bullets(w.get("highlights"), variant),
             "compact": compact,
+            "earlier": bool(w.get("earlier")),
         }))
 
     projects = []
@@ -322,6 +335,7 @@ def resolve(doc, variant, version="dev", private=None):
         "basics": basics,
         "sections": sections,
         "work": work,
+        "earlier": _earlier_block(work),
         "projects": projects,
         "volunteer": volunteer,
         "education": education,

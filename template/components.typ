@@ -80,8 +80,16 @@
   }
 }
 
-#let work-section(work) = {
-  for w in work {
+// One block for the old entries: a title row with the date span, then one line each.
+#let earlier-block(earlier, entries) = {
+  block(below: 0.45em, breakable: false, sticky: true)[#strong(earlier.title) #h(1fr) #earlier.dates]
+  for w in entries {
+    block(below: 0.45em)[#w.position, #w.name #h(1fr) #w.dates]
+  }
+}
+
+#let work-section(work, earlier) = {
+  for w in work.filter(w => not w.earlier) {
     if w.compact {
       block(below: 0.55em)[#strong(w.position), #w.name #h(1fr) #w.dates]
     } else {
@@ -96,6 +104,7 @@
       v(0.4em)
     }
   }
+  if earlier != none { earlier-block(earlier, work.filter(w => w.earlier)) }
 }
 
 #let projects-section(projects) = {
@@ -143,7 +152,7 @@
   heading(level: 2, s.title)
   if s.key == "summary" { summary-section(data.basics) }
   else if s.key == "skills" { skills-section(data.skills) }
-  else if s.key == "work" { work-section(data.work) }
+  else if s.key == "work" { work-section(data.work, data.earlier) }
   else if s.key == "projects" { projects-section(data.projects) }
   else if s.key == "volunteer" { volunteer-section(data.volunteer) }
   else if s.key == "education" { education-section(data.education) }
