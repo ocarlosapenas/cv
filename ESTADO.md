@@ -17,9 +17,9 @@ None.
 
 ## Last delivery
 
-- Task: ai-buddy issue 7, `## Coding agents` section in `README.md`.
-- Commit: 3e12760.
-- Evidence: `make check VERSION=preview` passed with 165 tests. The deny-list and private
+- Task: ai-buddy issue 8, email hint for merge commits in `scripts/scan_history.py`.
+- Commit: 1810add.
+- Evidence: `make check VERSION=preview` passed with 166 tests. The deny-list and private
   value checks were skipped (no `private/` in the agent worktree).
 
 ## Next step
