@@ -17,15 +17,14 @@ None.
 
 ## Last delivery
 
-- Task: ai-buddy issue 12, short stack list by category in the LinkedIn About.
-- Commit: d123b17.
-- Evidence: `make check VERSION=preview` passed. `make linkedin` reported 0 fields over the limit,
-  and the three PDF texts are unchanged. The deny-list and private value checks were skipped
-  (no `private/` in the agent worktree).
+- Task: ai-buddy issue 13, the markets sentence in the `backend` and `ai` summaries.
+- Commit: 69817ef.
+- Evidence: `make check VERSION=preview` passed with 170 tests, all variants on 2 pages. The
+  deny-list and private value checks were skipped (no `private/` in the agent worktree).
 
 ## Next step
 
-The owner reviews and merges the pull request, then edits the LinkedIn profile by hand.
+The owner reviews and merges the pull request.
 
 ## Open points
 
