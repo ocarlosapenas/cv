@@ -17,10 +17,9 @@ None.
 
 ## Last delivery
 
-- Task: ai-buddy issue 17, the `cv-review` skill (`.claude/skills/cv-review/SKILL.md`) and a README sentence.
-- Commit: a1a7bcd.
-- Evidence: `make lint` and `make check VERSION=preview` passed. The deny-list and private
-  value checks were skipped (no `private/` in the agent clone).
+- Task: ai-buddy issue 23, the "Earlier experience" block renders only for two or more earlier entries; one entry is a compact line.
+- Commit: 98dcb45.
+- Evidence: `make check VERSION=preview` passed with 193 tests. The private value check was skipped (no `private/` in the agent clone).
 
 ## Next step
 
