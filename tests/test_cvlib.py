@@ -219,3 +219,15 @@ def test_earlier_flag_and_span_follow_the_variant(doc):
 
 def test_no_earlier_block_without_earlier_entries(doc):
     assert resolve(doc, "backend")["earlier"] is None
+
+
+def test_keyline_resolved_per_variant_and_omitted_when_absent(doc):
+    assert "keyline" not in resolve(doc, "backend")["basics"]
+    doc["basics"]["keyline"] = {"default": "Alpha, Beta", "ai": "Gamma, Delta"}
+    assert resolve(doc, "backend")["basics"]["keyline"] == "Alpha, Beta"
+    assert resolve(doc, "ai")["basics"]["keyline"] == "Gamma, Delta"
+
+
+def test_schema_accepts_keyline(doc, schema_path):
+    doc["basics"]["keyline"] = "Alpha, Beta"
+    validate_cv(doc, schema_path)

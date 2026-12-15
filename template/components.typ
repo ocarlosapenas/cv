@@ -73,7 +73,10 @@
   if items.len() > 0 { list(..items.map(h => h.text)) }
 }
 
-#let summary-section(b) = block(b.summary)
+#let summary-section(b) = {
+  block(b.summary)
+  if "keyline" in b { block(b.keyline) }
+}
 
 #let skills-section(skills) = {
   for g in skills {
