@@ -52,6 +52,8 @@ proposals to `private/proposals/<date>.md` for review. Configure the sources in
 `cv.yaml`; unconfirmed numbers enter with `status: verify`, which blocks releases until
 they are confirmed. A quarterly issue (`reminder.yml`) is the prompt to run it.
 
+The `cv-review` skill (`.claude/skills/cv-review/SKILL.md`) gives a variant to two fresh readers with no context and checks its text against `cv.yaml`; the report goes to `private/reviews/`.
+
 ## CI and releases
 
 Every workflow builds the same pinned image from `tools/Dockerfile` and runs the same
