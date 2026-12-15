@@ -17,9 +17,10 @@ None.
 
 ## Last delivery
 
-- Task: ai-buddy issue 16, `make bullets` and `scripts/bullet_report.py` to report weak bullets.
-- Commit: b24d93d.
-- Evidence: `make check VERSION=preview` passed. The deny-list and private value checks were skipped (no `private/` in the agent worktree).
+- Task: ai-buddy issue 17, the `cv-review` skill (`.claude/skills/cv-review/SKILL.md`) and a README sentence.
+- Commit: a1a7bcd.
+- Evidence: `make lint` and `make check VERSION=preview` passed. The deny-list and private
+  value checks were skipped (no `private/` in the agent clone).
 
 ## Next step
 
