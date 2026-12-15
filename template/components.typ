@@ -109,7 +109,14 @@
       v(0.4em)
     }
   }
-  if earlier != none { earlier-block(earlier, work.filter(w => w.earlier)) }
+  if earlier != none {
+    earlier-block(earlier, work.filter(w => w.earlier))
+  } else {
+    // A single old entry has no block title: one compact line at the end.
+    for w in work.filter(w => w.earlier) {
+      block(below: 0.55em)[#strong(w.position), #w.name #h(1fr) #w.dates]
+    }
+  }
 }
 
 #let projects-section(projects) = {

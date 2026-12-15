@@ -157,9 +157,9 @@ def date_range(start, end, open_ended=True):
 
 
 def _earlier_block(work):
-    """Title and date span of the old entries that the PDF groups in one block."""
+    """Title and date span of the old entries that the PDF groups in one block (two or more)."""
     old = [w for w in work if w["earlier"]]
-    if not old:
+    if len(old) < 2:  # a block title for one entry only repeats the dates of that entry
         return None
     ends = [w.get("endDate") for w in old]
     end = None if None in ends else max(ends)

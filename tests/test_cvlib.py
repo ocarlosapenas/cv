@@ -214,7 +214,17 @@ def test_earlier_flag_and_span_follow_the_variant(doc):
     backend = resolve(doc, "backend")
     assert [w["earlier"] for w in backend["work"]] == [False, False, True, True]
     assert backend["earlier"] == {"title": "Earlier experience", "dates": "Feb 2009 – Nov 2012"}
-    assert resolve(doc, "ai")["earlier"]["dates"] == "Feb 2009 – Jun 2010"
+    assert resolve(doc, "ai")["earlier"] is None  # one earlier entry: no block title
+    assert [w["earlier"] for w in resolve(doc, "ai")["work"]] == [False, True]
+
+
+def test_earlier_block_needs_two_entries_in_the_variant(doc):
+    doc["work"] += [
+        _earlier_entry("First Shop", "2009-02", "2010-06"),
+        _earlier_entry("Second Shop", "2010-07", "2012-11", tags=["backend"]),
+    ]
+    assert resolve(doc, "ai")["earlier"] is None
+    assert resolve(doc, "backend")["earlier"] == {"title": "Earlier experience", "dates": "Feb 2009 – Nov 2012"}
 
 
 def test_no_earlier_block_without_earlier_entries(doc):
