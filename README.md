@@ -38,6 +38,7 @@ For each variant `backend`, `ai`, `fde`, under `build/<variant>/`:
     text files, actionlint and zizmor when a workflow changes, and `make check` when
     the CV, template, scripts, schemas or toolchain change.
 - `make lint` runs the same tools over the whole tree and history, as CI does.
+- `make keywords` ranks terms across many job descriptions (one `*.txt` per job in `JOBS`, default `private/jobs`) and shows the evidence for each, in `build/keywords.md`.
 - `make private` builds PDFs with private contact details into `build/private/`.
   They are never published.
 
