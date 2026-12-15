@@ -17,9 +17,9 @@ None.
 
 ## Last delivery
 
-- Task: ai-buddy issue 14, `basics.keyline` technology line under the summary and the `backend` skills moved below the work history.
-- Commit: d3d3a83.
-- Evidence: `make check VERSION=preview` passed with 174 tests and all three PDFs at 2 of 2 pages. The deny-list and private value checks were skipped (no `private/` in the agent worktree).
+- Task: ai-buddy issue 15, `make keywords` and `scripts/keyword_rank.py` to rank terms across many job descriptions.
+- Commit: b967471.
+- Evidence: `make check VERSION=preview` passed. The deny-list and private value checks were skipped (no `private/` in the agent worktree).
 
 ## Next step
 
