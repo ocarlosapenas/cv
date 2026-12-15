@@ -39,6 +39,7 @@ For each variant `backend`, `ai`, `fde`, under `build/<variant>/`:
     the CV, template, scripts, schemas or toolchain change.
 - `make lint` runs the same tools over the whole tree and history, as CI does.
 - `make keywords` ranks terms across many job descriptions (one `*.txt` per job in `JOBS`, default `private/jobs`) and shows the evidence for each, in `build/keywords.md`.
+- `make bullets` writes `build/bullets.md`, a report of weak bullets in `cv.yaml` (no number, a management lead verb, over 40 words, or no company line); it never changes `cv.yaml` or fails the build.
 - `make private` builds PDFs with private contact details into `build/private/`.
   They are never published.
 

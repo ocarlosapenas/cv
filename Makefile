@@ -27,7 +27,7 @@ JOBS ?= private/jobs
 # Most recent LinkedIn data export copied into private/linkedin/<date>/ (if any).
 LINKEDIN_EXPORT := $(lastword $(sort $(wildcard private/linkedin/*/Positions.csv)))
 
-.PHONY: build test check private clean skills match keywords linkedin release-gate release-assets lint hooks preview scan-history links
+.PHONY: build test check private clean skills match keywords bullets linkedin release-gate release-assets lint hooks preview scan-history links
 
 ## build: render every variant to build/<variant>/{resolved.json,cv.pdf,resume.json}
 build:
@@ -136,6 +136,11 @@ match: skills
 ## keywords: rank terms across many job descriptions (JOBS=private/jobs, one *.txt per job) -> build/keywords.md
 keywords: skills
 	$(RUN) python3 scripts/keyword_rank.py --report build/skills.json $(SKILLS_CONFIG) --out build/keywords.md $(JOBS)
+
+## bullets: report bullets with no number, a management lead verb or over 40 words, and work entries with no company line -> build/bullets.md
+bullets:
+	@mkdir -p build
+	$(RUN) python3 scripts/bullet_report.py cv.yaml --out build/bullets.md
 
 ## linkedin: paste-ready LinkedIn texts with limit checks (+ checklist if an export exists)
 linkedin:
