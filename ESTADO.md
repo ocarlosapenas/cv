@@ -1,6 +1,6 @@
 # State
 
-Updated on 2026-12-14.
+Updated on 2026-12-15.
 
 ## Goal
 
@@ -17,11 +17,9 @@ None.
 
 ## Last delivery
 
-- Task: ai-buddy issue 13, the markets sentence in the `backend` and `ai` summaries, and each work
-  entry header on the same page as its first highlight (new check in `scripts/check_pdf.py`).
-- Commit: fc1e35f.
-- Evidence: `make check VERSION=preview` passed with 172 tests, all variants on 2 pages. The
-  deny-list and private value checks were skipped (no `private/` in the agent worktree).
+- Task: ai-buddy issue 14, `basics.keyline` technology line under the summary and the `backend` skills moved below the work history.
+- Commit: d3d3a83.
+- Evidence: `make check VERSION=preview` passed with 174 tests and all three PDFs at 2 of 2 pages. The deny-list and private value checks were skipped (no `private/` in the agent worktree).
 
 ## Next step
 
