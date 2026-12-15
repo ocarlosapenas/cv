@@ -17,8 +17,8 @@ None.
 
 ## Last delivery
 
-- Task: ai-buddy issue 15, `make keywords` and `scripts/keyword_rank.py` to rank terms across many job descriptions.
-- Commit: b967471.
+- Task: ai-buddy issue 16, `make bullets` and `scripts/bullet_report.py` to report weak bullets.
+- Commit: b24d93d.
 - Evidence: `make check VERSION=preview` passed. The deny-list and private value checks were skipped (no `private/` in the agent worktree).
 
 ## Next step
