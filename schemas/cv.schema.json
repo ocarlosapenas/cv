@@ -83,6 +83,9 @@
         "summary": {
           "$ref": "#/definitions/variantText"
         },
+        "keyline": {
+          "$ref": "#/definitions/variantText"
+        },
         "location": {
           "type": "object",
           "required": [

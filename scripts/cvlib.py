@@ -204,6 +204,7 @@ def resolve(doc, variant, version="dev", private=None):
         "url": b.get("url"),
         "url_display": _display_url(b["url"]) if b.get("url") else None,
         "summary": _pick(b["summary"], variant) if b.get("summary") else None,
+        "keyline": _pick(b["keyline"], variant) if b.get("keyline") else None,
         "location": {k: _text(v) for k, v in loc.items()},
         "location_line": location_line,
         "profiles": [

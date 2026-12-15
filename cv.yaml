@@ -14,7 +14,7 @@
 meta:
   variants:
     backend:
-      sections: [summary, skills, work, projects, volunteer, education, certificates, languages]
+      sections: [summary, work, skills, projects, volunteer, education, certificates, languages]
       max_pages: 2
     ai:
       sections: [summary, work, skills, projects, volunteer, education, certificates, languages]
@@ -81,6 +81,7 @@ basics:
       What I do best is root cause analysis that ends in prevention: I debug to the actual cause, prove it is neutralized, and add the check or alert that keeps it from coming back.
 
       I also direct coding agents on real brownfield code: Claude Code skills, MCP tooling and multi-agent workflows with adversarial review, where agent output stays a hypothesis until tests, logs and runtime data confirm it.
+  keyline: PHP, Laravel, AWS, Linux, Docker, CI/CD, infrastructure as code (OpenTofu, Ansible), TDD, AI-assisted engineering (Claude Code, MCP)
 
 work:
   - name: AdMetricsPro
