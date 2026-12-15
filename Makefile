@@ -22,11 +22,12 @@ TODAY ?= $(shell date +%Y-%m)
 SCREENING := $(wildcard private/linkedin/*/screening-*.csv)
 SELF_REPORTED := $(wildcard private/drafts/*-skills-*.yaml)
 SKILLS_CONFIG := --config skills.yaml $(if $(wildcard private/skills-private.yaml),--config private/skills-private.yaml)
+JOBS ?= private/jobs
 
 # Most recent LinkedIn data export copied into private/linkedin/<date>/ (if any).
 LINKEDIN_EXPORT := $(lastword $(sort $(wildcard private/linkedin/*/Positions.csv)))
 
-.PHONY: build test check private clean skills match linkedin release-gate release-assets lint hooks preview scan-history links
+.PHONY: build test check private clean skills match keywords linkedin release-gate release-assets lint hooks preview scan-history links
 
 ## build: render every variant to build/<variant>/{resolved.json,cv.pdf,resume.json}
 build:
@@ -131,6 +132,10 @@ skills:
 match: skills
 	@test -n "$(JOB)" || { echo "usage: make match JOB=private/jobs/<file>.txt"; exit 1; }
 	$(RUN) python3 scripts/match_job.py --report build/skills.json $(SKILLS_CONFIG) $(JOB)
+
+## keywords: rank terms across many job descriptions (JOBS=private/jobs, one *.txt per job) -> build/keywords.md
+keywords: skills
+	$(RUN) python3 scripts/keyword_rank.py --report build/skills.json $(SKILLS_CONFIG) --out build/keywords.md $(JOBS)
 
 ## linkedin: paste-ready LinkedIn texts with limit checks (+ checklist if an export exists)
 linkedin:
