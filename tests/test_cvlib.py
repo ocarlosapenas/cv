@@ -241,3 +241,66 @@ def test_keyline_resolved_per_variant_and_omitted_when_absent(doc):
 def test_schema_accepts_keyline(doc, schema_path):
     doc["basics"]["keyline"] = "Alpha, Beta"
     validate_cv(doc, schema_path)
+
+
+def test_array_summary_gives_summary_items_and_a_joined_summary(doc, schema_path):
+    doc["basics"]["summary"] = {
+        "default": ["First point.", "  Second\n point.  ", "Third point."],
+        "ai": "A single paragraph.",
+    }
+    validate_cv(doc, schema_path)
+
+    backend = resolve(doc, "backend")["basics"]
+
+    assert backend["summaryItems"] == ["First point.", "Second point.", "Third point."]
+    assert backend["summary"] == "First point. Second point. Third point."
+
+
+def test_string_summary_has_no_summary_items(doc):
+    assert resolve(doc, "backend")["basics"]["summaryItems"] is None
+
+    doc["basics"]["summary"] = {"default": ["One.", "Two."], "ai": "A single paragraph."}
+
+    ai = resolve(doc, "ai")["basics"]
+    assert (ai["summary"], ai["summaryItems"]) == ("A single paragraph.", None)
+
+
+def test_summary_items_is_none_without_a_summary(doc):
+    del doc["basics"]["summary"]
+
+    basics = resolve(doc, "backend")["basics"]
+
+    assert "summary" not in basics
+    assert basics["summaryItems"] is None
+
+
+def test_a_top_level_array_summary_applies_to_every_variant(doc, schema_path):
+    doc["basics"]["summary"] = ["Only point."]
+    validate_cv(doc, schema_path)
+
+    assert resolve(doc, "ai")["basics"]["summaryItems"] == ["Only point."]
+
+
+@pytest.mark.parametrize("items", [[], ["x"] * 6, [""], ["ok", 3]])
+def test_summary_array_needs_one_to_five_non_empty_strings(doc, schema_path, items):
+    doc["basics"]["summary"] = {"default": items}
+    with pytest.raises(CVError):
+        validate_cv(doc, schema_path)
+
+
+def test_five_summary_items_are_accepted(doc, schema_path):
+    doc["basics"]["summary"] = {"default": ["x"] * 5}
+    validate_cv(doc, schema_path)
+
+
+@pytest.mark.parametrize("where", ["label", "keyline"])
+def test_other_basics_fields_do_not_accept_an_array(doc, schema_path, where):
+    doc["basics"][where] = {"default": ["one", "two"]}
+    with pytest.raises(CVError):
+        validate_cv(doc, schema_path)
+
+
+def test_entry_summary_does_not_accept_an_array(doc, schema_path):
+    doc["work"][0]["summary"] = ["one", "two"]
+    with pytest.raises(CVError):
+        validate_cv(doc, schema_path)

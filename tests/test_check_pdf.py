@@ -6,6 +6,7 @@ from check_pdf import (
     forbidden_chars,
     headers_split_from_highlights,
     missing_bullets,
+    missing_summary_items,
     parse_pdffonts,
     parse_pdfinfo,
     pdf_ua_declared,
@@ -165,3 +166,35 @@ def test_page_break_after_the_first_highlight_starts_is_allowed(doc):
     model = resolve(doc, "backend")
     text = good_text(model).replace("with under 2 hours", "with under\nfooter\f2 hours")
     assert headers_split_from_highlights(model, text) == []
+
+
+def _bullet_text(model):
+    """A raw-mode extraction whose summary is a bullet list."""
+    items = model["basics"]["summaryItems"]
+    return good_text(model).replace(model["basics"]["summary"], "\n".join("• " + i for i in items))
+
+
+def test_summary_items_are_found_as_bullets_and_when_wrapped(doc):
+    doc["basics"]["summary"] = ["Runs the backend services.", "Cut the cloud bill by a quarter."]
+    model = resolve(doc, "backend")
+    text = _bullet_text(model)
+
+    assert missing_summary_items(model, text) == []
+    assert extra_tokens(model, text) == set()
+    assert missing_summary_items(model, text.replace("backend services", "backend\nservices")) == []
+
+
+def test_a_summary_item_missing_from_the_pdf_is_reported(doc):
+    doc["basics"]["summary"] = ["Runs the backend services.", "Cut the cloud bill by a quarter."]
+    model = resolve(doc, "backend")
+    text = _bullet_text(model).replace("Cut the cloud bill by a quarter.", "Cut the bill.")
+
+    assert missing_summary_items(model, text) == ["Cut the cloud bill by a quarter."]
+
+
+def test_a_text_summary_has_no_items_to_check(doc):
+    model = resolve(doc, "backend")
+
+    assert missing_summary_items(model, good_text(model)) == []
+    del model["basics"]["summaryItems"]
+    assert missing_summary_items(model, good_text(model)) == []

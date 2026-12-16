@@ -61,6 +61,12 @@ def missing_bullets(model, text):
     ]
 
 
+def missing_summary_items(model, text):
+    """The items of a summary written as a list that the PDF text does not have as written."""
+    haystack = normalize(text)
+    return [item for item in model["basics"].get("summaryItems") or [] if normalize(item) not in haystack]
+
+
 def section_order_ok(model, text):
     lines = [line.strip() for line in text.splitlines()]
     position = -1
@@ -170,6 +176,8 @@ def check(model, pdf_path):
         failures.append(f"unmappable or ligature characters in text: {', '.join(chars)}")
     for bullet in missing_bullets(model, text):
         failures.append(f"bullet not extractable as written: {bullet[:70]}")
+    for item in missing_summary_items(model, text):
+        failures.append(f"summary item not extractable as written: {item[:70]}")
     if not section_order_ok(model, text):
         failures.append("section headings missing or out of order: " + ", ".join(s["title"] for s in model["sections"]))
     extra = extra_tokens(model, text)

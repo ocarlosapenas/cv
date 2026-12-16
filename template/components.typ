@@ -74,7 +74,9 @@
 }
 
 #let summary-section(b) = {
-  block(b.summary)
+  // A list of items is a bullet list, as the work highlights; one text is a paragraph.
+  let items = opt(b, "summaryItems")
+  if items != none { list(..items) } else { block(b.summary) }
   if "keyline" in b { block(b.keyline) }
 }
 
