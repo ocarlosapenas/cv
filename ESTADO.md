@@ -17,13 +17,13 @@ None.
 
 ## Last delivery
 
-- Task: ai-buddy issue 66, the PDF summary as a list of 3 bullets for the `backend`, `ai` and `fde` variants. A summary value can be a list of 1 to 5 texts (`schemas/cv.schema.json`); `resolve` adds `basics.summaryItems` and joins the items into `basics.summary`; the template draws the bullets; `check_pdf.py` checks each item. The LinkedIn About stays in paragraphs.
-- Commit: 2e7e990.
-- Evidence: `make check VERSION=preview` and `make linkedin` passed (208 tests, every PDF in 2 pages, 3 summary items per variant, one `GTA San Andreas` in the LinkedIn text). The private value check was skipped (no `private/` in the agent clone).
+- Task: ai-buddy issue 72, `tools/check-commit-range` accepts the merge commit that GitHub writes for a pull request: a commit with two or more parents passes when its first line matches `^Merge pull request #[0-9]+ from [A-Za-z0-9._/-]+$`. Every other commit and every other merge subject still goes to `tools/check-commit-msg`, which did not change. The merge of this pull request changes `tools/**`, so the `release` workflow runs and drafts the release with the changes of issues 65 and 66.
+- Commit: 0f45ee9.
+- Evidence: `make check VERSION=preview` passed (216 tests, every PDF in 2 pages). The private value check was skipped (no `private/` in the agent clone).
 
 ## Next step
 
-The owner reviews and merges the pull request. The LinkedIn profile edit by hand is still pending, and it now uses the new texts.
+The owner reviews and merges the pull request. After the merge, check that the `release` workflow creates the draft release. The LinkedIn profile edit by hand is still pending, and it now uses the new texts.
 
 ## Open points
 

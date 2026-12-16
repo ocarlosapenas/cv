@@ -4,7 +4,14 @@
 #   tools/check-commit-range BASE..HEAD     every commit of a pull request
 #   tools/check-commit-range -1 SHA         one commit
 # Used by CI (pull requests and every push to main). Exit 1 if any commit fails.
+#
+# A commit with two or more parents (a merge) passes when its first line is the subject
+# that GitHub writes for a pull request merge. GitHub puts the title of the pull request
+# in the body, so only the first line counts. Every other commit, and every other merge
+# subject, goes to check-commit-msg.
 set -eu
+
+MERGE_RULE='^Merge pull request #[0-9]+ from [A-Za-z0-9._/-]+$'
 
 checker="$(dirname "$0")/check-commit-msg"
 message=$(mktemp)
@@ -14,7 +21,12 @@ status=0
 for sha in $(git rev-list --reverse "$@"); do
   git log -1 --format=%B "$sha" > "$message"
   short=$(printf '%s' "$sha" | cut -c1-7)
-  if sh "$checker" --recorded "$message"; then
+  # `git rev-list --parents -n 1` prints the commit and its parents: three words or more
+  # for a merge.
+  words=$(git rev-list --parents -n 1 "$sha" | wc -w | tr -d ' ')
+  if [ "$words" -ge 3 ] && head -n 1 "$message" | grep -Eq "$MERGE_RULE"; then
+    echo "ok   $short"
+  elif sh "$checker" --recorded "$message"; then
     echo "ok   $short"
   else
     echo "FAIL $short"
