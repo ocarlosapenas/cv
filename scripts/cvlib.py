@@ -137,6 +137,15 @@ def _pick(value, variant):
     return _text(value)
 
 
+def _summary(value, variant):
+    """The summary of a variant: its text, and its items when the value is a list (else None)."""
+    picked = value.get(variant, value["default"]) if isinstance(value, dict) else value
+    if isinstance(picked, list):
+        items = [_text(item) for item in picked]
+        return " ".join(items), items
+    return _text(picked), None
+
+
 def _included(item, variant):
     return not isinstance(item, dict) or "tags" not in item or variant in item["tags"]
 
@@ -197,13 +206,14 @@ def resolve(doc, variant, version="dev", private=None):
     place = ", ".join(_text(loc[k]) for k in ("city", "region", "country") if loc.get(k))
     location_line = " · ".join(p for p in (place, _text(loc.get("remote")), _text(loc.get("timezone"))) if p)
 
+    summary, summary_items = _summary(b["summary"], variant) if b.get("summary") else (None, None)
     basics = _drop_none({
         "name": _text(b["name"]),
         "label": _pick(b["label"], variant),
         "email": b["email"],
         "url": b.get("url"),
         "url_display": _display_url(b["url"]) if b.get("url") else None,
-        "summary": _pick(b["summary"], variant) if b.get("summary") else None,
+        "summary": summary,
         "keyline": _pick(b["keyline"], variant) if b.get("keyline") else None,
         "location": {k: _text(v) for k, v in loc.items()},
         "location_line": location_line,
@@ -211,6 +221,7 @@ def resolve(doc, variant, version="dev", private=None):
             {**p, "display": _display_url(p["url"])} for p in b.get("profiles", [])
         ],
     })
+    basics["summaryItems"] = summary_items  # null when the summary is one text; kept in the model
 
     if private is not None:
         unknown = set(private) - PRIVATE_KEYS

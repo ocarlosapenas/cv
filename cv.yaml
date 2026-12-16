@@ -49,28 +49,39 @@ basics:
       username: ocarlosapenas
       url: https://github.com/ocarlosapenas
   summary:
-    default: >-
-      Backend and DevOps engineer with 15 years in production systems. Runs the backend
-      services, AWS infrastructure and weekly multi-repository release train for a U.S.
-      adtech platform serving 25M+ pageviews per day. Strongest at root cause analysis that
-      ends in automated prevention: CI quality gates, deploy verification with rollback and
-      alerting.
-      Has delivered software for adtech, education, marketing, automotive retail, e-commerce,
-      financial services and government.
-    ai: >-
-      Backend engineer with 15 years in production systems who directs coding agents on real
-      brownfield code. Builds Claude Code skills, MCP tooling and multi-agent workflows with
-      adversarial review, and treats agent output as a hypothesis until tests, logs and
-      runtime data confirm it. Owns backend services, AWS infrastructure and releases for a
-      U.S. adtech platform serving 25M+ pageviews per day.
-      Has delivered software for adtech, education, marketing, automotive retail, e-commerce,
-      financial services and government.
-    fde: >-
-      Backend engineer with 15 years shipping and running production systems. Owns backend
-      services, AWS infrastructure, releases and incident response for a U.S. adtech platform
-      serving 25M+ pageviews per day. Has delivered software for adtech, education,
-      marketing, automotive retail, e-commerce, financial services and government. Fluent
-      in English and used to working remotely with U.S. teams.
+    default:
+      - >-
+        Backend and DevOps engineer with 15 years in production systems, specializing in PHP,
+        Laravel, AWS, Linux, Docker and CI/CD.
+      - >-
+        Runs the backend services, AWS infrastructure and weekly release train for a U.S. adtech
+        platform serving 25M+ pageviews per day, after delivering software for education,
+        marketing, automotive retail, e-commerce, financial services and government.
+      - >-
+        Strongest at root cause analysis that ends in automated prevention: CI quality gates,
+        deploy verification with rollback and alerting.
+    ai:
+      - >-
+        Backend engineer with 15 years in production systems, specializing in PHP, Laravel, AWS
+        and agentic engineering with Claude Code and MCP.
+      - >-
+        Owns the backend services, AWS infrastructure and releases for a U.S. adtech platform
+        serving 25M+ pageviews per day, after delivering software for education, marketing,
+        automotive retail, e-commerce, financial services and government.
+      - >-
+        Directs coding agents on real brownfield code with Claude Code skills, MCP tooling and
+        multi-agent workflows with adversarial review, and treats agent output as a hypothesis
+        until tests, logs and runtime data confirm it.
+    fde:
+      - >-
+        Backend engineer with 15 years shipping and running production systems, specializing in
+        PHP, Laravel, AWS, Linux and Docker.
+      - >-
+        Owns backend services, AWS infrastructure, releases and incident response for a U.S.
+        adtech platform serving 25M+ pageviews per day, after delivering software for education,
+        marketing, automotive retail, e-commerce, financial services and government.
+      - >-
+        Fluent in English and used to working remotely with U.S. teams.
     linkedin: |-
       Backend and DevOps engineer with 15 years in production systems, working remotely from Brazil with U.S. teams.
 
